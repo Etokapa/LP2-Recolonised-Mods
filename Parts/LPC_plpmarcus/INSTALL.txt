@@ -1,0 +1,23 @@
+Marcus Fenix (Gears of War) — Character Part for Lost Planet 2: Recolonised
+===========================================================================
+
+Part: LPC_plpmarcus
+
+REQUIREMENTS
+------------
+This part requires the Recolonised modding framework installed and working BEFORE it
+will show up in-game. If you haven't set that up yet, install it first:
+
+  https://github.com/FlawedOberron/xlive-steamworks-lp2
+
+Follow that repo's setup instructions, and confirm Lost Planet 2 launches with
+Recolonised loaded before adding any parts.
+
+INSTALLATION
+------------
+1. Make sure Recolonised is installed and the game runs with it.
+2. Copy LPC_plpmarcus.zip directly into the "Parts" folder
+   (Create a folder named "Parts" next to the game's .exe if it does not exist). Leave it as a .zip — do not
+   extract it.
+3. Restart Lost Planet 2.
+4. The parts will be available in the Character Customization menu.

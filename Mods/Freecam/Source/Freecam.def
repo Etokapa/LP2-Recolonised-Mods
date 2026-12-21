@@ -1,0 +1,4 @@
+LIBRARY Freecam
+EXPORTS
+    lp2mod_load
+    lp2mod_poll

@@ -1,0 +1,3 @@
+For CMake plugins, run cmake -S . -B build -A Win32, then cmake --build build --config Release.
+Rust tools can be built with cargo build --release from the directory containing Cargo.toml.
+Asset conversion scripts require locally sourced game and authoring assets.

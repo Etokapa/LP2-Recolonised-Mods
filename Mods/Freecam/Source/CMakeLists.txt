@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(Freecam LANGUAGES CXX)
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+  message(FATAL_ERROR "Build with Visual Studio Win32")
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_library(Freecam SHARED plugin.cpp Freecam.def)
+target_compile_features(Freecam PRIVATE cxx_std_17)
+target_compile_options(Freecam PRIVATE /W4 /O2 /arch:SSE2)
+target_link_libraries(Freecam PRIVATE user32)
+add_executable(FreecamTests tests.cpp)
+target_compile_features(FreecamTests PRIVATE cxx_std_17)
+target_compile_options(FreecamTests PRIVATE /W4 /O2 /arch:SSE2)
+target_link_libraries(FreecamTests PRIVATE user32)
+enable_testing()
+add_test(NAME FreecamTests COMMAND FreecamTests)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../BounceResearch/LP2DX11.analysis.exe")
+  add_test(NAME StaticFixtures COMMAND FreecamTests
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../BounceResearch/LP2DX11.analysis.exe"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../BounceResearch/LP2DX9.analysis.exe"
+    "$<TARGET_FILE:Freecam>")
+endif()

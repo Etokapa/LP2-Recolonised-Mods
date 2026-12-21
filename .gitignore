@@ -1,0 +1,8 @@
+# Downloadable build archives.
+# These are published as GitHub Release assets, not committed to the repo.
+# Keep them on disk (you upload them to a Release), but never let them enter git history.
+*.zip
+
+# OS / editor cruft
+Thumbs.db
+Desktop.ini

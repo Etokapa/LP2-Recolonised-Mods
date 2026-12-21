@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(LostPlanetBounce LANGUAGES CXX)
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+  message(FATAL_ERROR "Use the Visual Studio Win32 generator")
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_library(LostPlanetBounce SHARED plugin.cpp LostPlanetBounce.def)
+target_compile_features(LostPlanetBounce PRIVATE cxx_std_17)
+target_compile_options(LostPlanetBounce PRIVATE /W4 /O2 /arch:SSE2)
+target_link_libraries(LostPlanetBounce PRIVATE user32 winmm)
+add_executable(BounceTests tests.cpp)
+target_compile_features(BounceTests PRIVATE cxx_std_17)
+target_compile_options(BounceTests PRIVATE /W4 /O2 /arch:SSE2)
+target_link_libraries(BounceTests PRIVATE user32 winmm)
+enable_testing()
+add_test(NAME BounceTests COMMAND BounceTests)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../LP2DX11.analysis.exe" AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../LP2DX9.analysis.exe")
+  add_test(NAME StaticFixtures COMMAND BounceTests
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LP2DX11.analysis.exe"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LP2DX9.analysis.exe"
+    "$<TARGET_FILE:LostPlanetBounce>")
+endif()

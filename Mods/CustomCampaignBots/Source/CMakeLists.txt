@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+project(CustomCampaignBots LANGUAGES CXX)
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    message(FATAL_ERROR "Build with Visual Studio Win32")
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+add_library(CustomCampaignBots SHARED plugin.cpp CustomCampaignBots.def)
+target_compile_features(CustomCampaignBots PRIVATE cxx_std_17)
+target_compile_options(CustomCampaignBots PRIVATE /W4)
+add_executable(CustomCampaignBotsOffline tests.cpp)
+target_compile_features(CustomCampaignBotsOffline PRIVATE cxx_std_17)
+enable_testing()
+add_test(NAME CustomCampaignBotsOffline COMMAND CustomCampaignBotsOffline
+    "${CMAKE_CURRENT_SOURCE_DIR}/../BounceResearch/LP2DX11.analysis.exe"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../BounceResearch/LP2DX9.analysis.exe")

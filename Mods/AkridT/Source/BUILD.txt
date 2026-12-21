@@ -1,0 +1,1 @@
+Install Python and Pillow. Set PROJECT_LP_BACKEND to the Project LP backend directory and LP2_ROOT to your stock LP2 installation. Run python build_mod.py. Outputs are written to build/. The included geometry and textures are the existing prepared build inputs.

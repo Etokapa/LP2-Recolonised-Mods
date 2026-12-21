@@ -1,0 +1,9 @@
+[package]
+name = "lpb-import"
+version = "0.4.2"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+strip = true
